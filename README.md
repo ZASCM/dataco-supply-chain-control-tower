@@ -77,7 +77,7 @@ CU = illustrative currency units. Historical relationships do not establish caus
 The reference environment is Python 3.14.3. The included aggregate outputs support the retrieval demo and checks without the raw dataset.
 
 ```powershell
-git clone https://github.com/zaks-cpu/dataco-supply-chain-control-tower.git
+git clone https://github.com/ZASCM/dataco-supply-chain-control-tower.git
 cd dataco-supply-chain-control-tower
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
@@ -142,6 +142,6 @@ Private inputs belong in the local, ignored `data/` folder, not in Git.
 
 **Zouhair AKOURKS** | MSc Supply Chain & Operations Management, emlyon business school
 
-[LinkedIn](https://www.linkedin.com/in/zouhairakourks/) · [GitHub profile](https://github.com/zaks-cpu)
+[LinkedIn](https://www.linkedin.com/in/zouhairakourks/) · [GitHub profile](https://github.com/ZASCM)
 
 Independent learning project developed with AI-assisted guidance and review. For permitted reuse, see the [copyright notice](COPYRIGHT.md). Security reports: see [SECURITY.md](SECURITY.md).
