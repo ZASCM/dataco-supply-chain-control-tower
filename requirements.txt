@@ -1,3 +1,4 @@
+# Reference versions from the verified project environment (Python 3.14.3).
 pandas==3.1.0
 numpy==2.5.4
 matplotlib==3.11.2

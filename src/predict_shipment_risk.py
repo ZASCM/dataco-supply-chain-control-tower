@@ -1,11 +1,12 @@
-"""Lessons 11-12: chronological, leakage-aware DataCo order-risk experiment.
+"""Chronological, leakage-aware DataCo shipment-risk experiment.
 
-Run: python lesson11_12_predictive.py --data-dir ../PowerBI_Data
+Run from the repository root: python -m src.predict_shipment_risk --data-dir data
 The NumPy logistic model and baselines require only pandas and numpy.
 If scikit-learn is installed, also evaluate sklearn logistic and random forest.
 No raw data are written; output tables are aggregated.
 """
 from pathlib import Path
+from .config import DATA_DIR, OUTPUT_DIR
 import argparse
 import json
 import numpy as np
@@ -112,8 +113,8 @@ def fit_logistic_numpy(x, y, steps=450, learning_rate=0.35, l2=0.001):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--data-dir", type=Path, default=Path(__file__).resolve().parent.parent / "PowerBI_Data")
-    parser.add_argument("--output-dir", type=Path, default=Path(__file__).resolve().parent / "outputs" / "predictive")
+    parser.add_argument("--data-dir", type=Path, default=DATA_DIR)
+    parser.add_argument("--output-dir", type=Path, default=OUTPUT_DIR / "predictive")
     parser.add_argument("--numpy-only", action="store_true", help="Skip optional scikit-learn models.")
     args = parser.parse_args()
     output = args.output_dir

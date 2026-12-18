@@ -1,16 +1,17 @@
-"""Optional accelerated runner for Lesson 10 if outputs are not yet available.
+"""Reconcile order-line and order-level KPIs, then generate aggregate results.
 Reads the seven SQL-exported CSV files; never edits them.
 """
 import argparse
 import math
 from pathlib import Path
+from .config import DATA_DIR, OUTPUT_DIR
 import pandas as pd
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--data-dir", type=Path, default=Path(__file__).resolve().parent.parent / "PowerBI_Data")
-    parser.add_argument("--output-dir", type=Path, default=Path(__file__).resolve().parent / "outputs")
+    parser.add_argument("--data-dir", type=Path, default=DATA_DIR)
+    parser.add_argument("--output-dir", type=Path, default=OUTPUT_DIR)
     args = parser.parse_args()
     data, output = args.data_dir, args.output_dir
     output.mkdir(parents=True, exist_ok=True)
@@ -152,7 +153,7 @@ def main():
         ax.set(ylim=(0,max(vals)*1.2),ylabel="Modeled cost per eligible order (CU)",title="Modeled logistics cost optimization")
         fig.text(.01,.01,"Illustrative shipping costs, not actual expenses.",fontsize=9,color=navy)
         fig.tight_layout(rect=(0,.04,1,1)); fig.savefig(output/"03_cost_optimization.png",dpi=180); plt.close(fig)
-    print("Lesson 10 validation complete. Outputs:", output)
+    print("KPI reconciliation complete. Outputs:", output)
 
 
 if __name__ == "__main__":

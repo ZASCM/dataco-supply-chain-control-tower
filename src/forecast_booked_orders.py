@@ -1,6 +1,6 @@
-"""Page 4: monthly booked order volume forecast, not fulfilled/SKU demand.
+"""Monthly booked-order volume forecast, not fulfilled/SKU demand.
 
-Run in Python_Analytics: python lesson12b_forecast.py
+Run from the repository root: python -m src.forecast_booked_orders
 Reads SQLite in read-only mode; reconciles monthly counts and quantities with
 fact_orders.csv. Trains on 2015–16, selects by Jan–Jun 2017 validation MAPE,
 reports untouched Jul 2017–Jan 2018 holdout. One-step rolling actual updates.
@@ -11,6 +11,7 @@ import argparse
 import json
 import sqlite3
 from pathlib import Path
+from .config import DATA_DIR, OUTPUT_DIR
 import pandas as pd
 
 SQL = """
@@ -31,11 +32,10 @@ MODELS = {
 
 
 def main():
-    here = Path(__file__).resolve().parent
     parser = argparse.ArgumentParser()
-    parser.add_argument("--db", type=Path, default=here.parent / "DataCo_Practice.sqlite")
-    parser.add_argument("--orders-csv", type=Path, default=here.parent / "PowerBI_Data" / "fact_orders.csv")
-    parser.add_argument("--out", type=Path, default=here / "outputs" / "forecast")
+    parser.add_argument("--db", type=Path, default=DATA_DIR / "DataCo_Practice.sqlite")
+    parser.add_argument("--orders-csv", type=Path, default=DATA_DIR / "fact_orders.csv")
+    parser.add_argument("--out", type=Path, default=OUTPUT_DIR / "forecast")
     args = parser.parse_args()
     if not args.db.is_file() or not args.orders_csv.is_file():
         raise FileNotFoundError("Set --db and --orders-csv to your existing project input paths.")

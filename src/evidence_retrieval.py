@@ -1,12 +1,14 @@
 """Local evidence retrieval prototype (no LLM/API or raw customer records).
 
-Run after Lesson 10 and Lessons 11-12. This is the retrieval component of
+Run after the KPI, predictive-risk and forecast modules. This is the retrieval component of
 a RAG architecture, NOT a complete generative RAG system.
 """
 import argparse
 import json
+import math
 import re
 from pathlib import Path
+from .config import OUTPUT_DIR
 import pandas as pd
 
 
@@ -20,7 +22,7 @@ def build_evidence(output):
     required = [kpi_file, pareto_file, rate_file, service_file, cost_file, mode_file]
     missing = [str(p) for p in required if not p.exists()]
     if missing:
-        raise FileNotFoundError("Run Lesson 10 first. Missing: " + ", ".join(missing))
+        raise FileNotFoundError("Run src.reconcile_kpis first. Missing: " + ", ".join(missing))
 
     k = pd.read_csv(kpi_file).set_index("KPI")["Value"]
     pareto = pd.read_csv(pareto_file)
@@ -33,7 +35,7 @@ def build_evidence(output):
     rate_top = category_rate.iloc[0]
     chosen_service = service.loc[service["recovery_percentage"].eq(25)].iloc[0]
     chosen_cost = cost.loc[cost["reduction_percentage"].eq(10)].iloc[0]
-    required_recovery = max(0, __import__("math").ceil(.95 * k["Eligible Orders"]) - k["On-Time Orders"])
+    required_recovery = max(0, math.ceil(.95 * k["Eligible Orders"]) - k["On-Time Orders"])
     min_recovery = required_recovery / k["Late Orders"]
     min_cost = max(0, 1 - 7 / k["Estimated Cost per Order"])
     # Include every shipping mode in the evidence instead of a fixed two-mode
@@ -245,7 +247,7 @@ def answer(question, cards):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--output-dir", type=Path, default=Path(__file__).resolve().parent / "outputs")
+    parser.add_argument("--output-dir", type=Path, default=OUTPUT_DIR)
     parser.add_argument("--question", help="Ask one question and exit; otherwise use interactive mode.")
     args = parser.parse_args()
     cards = build_evidence(args.output_dir)

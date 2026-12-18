@@ -8,7 +8,8 @@ import argparse
 import json
 from pathlib import Path
 
-from lesson13_retrieval import answer, build_evidence
+from src.evidence_retrieval import answer, build_evidence
+from src.config import OUTPUT_DIR
 
 
 ORIGINAL_TESTS = [
@@ -90,7 +91,7 @@ def run_suite(name, cases, cards):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output-dir", type=Path, default=Path(__file__).resolve().parent / "outputs")
+    parser.add_argument("--output-dir", type=Path, default=OUTPUT_DIR)
     parser.add_argument("--check-evidence-json", action="store_true", help="Require evidence_cards.json to match newly built cards; run retrieval once first.")
     args = parser.parse_args()
     cards = build_evidence(args.output_dir)
@@ -114,7 +115,7 @@ def main():
         json_ok = evidence_path.is_file() and json.loads(evidence_path.read_text(encoding="utf-8")) == cards
         print(f"SAVED EVIDENCE JSON: {'PASS' if json_ok else 'FAIL'}")
         if not json_ok:
-            print("Generate evidence_cards.json with lesson13_retrieval.py before checking it.")
+            print("Generate evidence_cards.json with python -m src.evidence_retrieval before checking it.")
 
     # Original and extended suites overlap deliberately. Keep separate counts
     # and do not claim these are independent production accuracy estimates.
