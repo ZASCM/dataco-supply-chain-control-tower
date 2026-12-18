@@ -1,0 +1,20 @@
+KPI,Value
+Total Order Lines,180519.0
+Total Orders,65752.0
+Eligible Order Lines,172765.0
+Late Order Lines,98977.0
+On-Time Order Lines,73788.0
+Excluded Order Lines,7754.0
+Late Delivery Rate,0.5728996035076549
+On-Time Delivery Rate,0.4271003964923451
+Average Delay Days,1.6181840225506936
+Eligible Orders,62897.0
+Late Orders,36048.0
+On-Time Orders,26849.0
+Order-Level On-Time Rate,0.426872505842886
+Eligible Net Sales,31644665.075944044
+Reported Profit,3806420.633869131
+Reported Profit Margin,0.12028633024663402
+Estimated Shipping Cost,462758.0
+Estimated Cost per Order,7.357393834364119
+Estimated Shipping Cost to Sales,0.014623570794300616

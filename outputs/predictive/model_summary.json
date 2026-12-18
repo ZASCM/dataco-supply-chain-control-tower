@@ -1,0 +1,43 @@
+{
+  "selected_model": "sklearn_logistic",
+  "selection_metric": "validation average precision; lower Brier score breaks ties",
+  "test_threshold": 0.5,
+  "test_orders": 13071,
+  "test_late_orders": 7524,
+  "test_late_prevalence": 0.5756254303419784,
+  "selected_test_metrics": {
+    "threshold": 0.5,
+    "orders": 13071,
+    "accuracy": 0.6962741947823425,
+    "precision": 0.8896929824561404,
+    "recall": 0.5392078681552366,
+    "f1": 0.6714664018536909,
+    "average_precision": 0.8384144572938244,
+    "roc_auc": 0.7481749166443595,
+    "brier_score": 0.18758153274747402,
+    "top20_orders": 2615,
+    "top20_late_rate": 0.9533460803059274,
+    "top20_late_capture": 0.33133971291866027,
+    "tp": 4057,
+    "fp": 503,
+    "tn": 5044,
+    "fn": 3467
+  },
+  "optional_models": "sklearn logistic and random forest completed",
+  "features": [
+    "shipping_mode",
+    "customer_segment",
+    "market",
+    "order_month",
+    "order_weekday",
+    "order_lines",
+    "ordered_units"
+  ],
+  "limitations": [
+    "Historical shipment-eligible orders only; cancellation is not predicted.",
+    "Shipping mode and ordered quantities are assumed available when an order is placed.",
+    "The historical relationship with First Class is exceptionally strong and may not generalize.",
+    "No actual customer receipt or fulfillment-completeness information; not genuine OTIF.",
+    "Historical association, not causal inference or production deployment."
+  ]
+}

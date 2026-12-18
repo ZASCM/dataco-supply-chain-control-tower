@@ -1,0 +1,4 @@
+split,orders,late_orders,start_date,end_date
+train,39950,22928,2015-01-01,2016-12-31
+validation,9876,5596,2017-01-01,2017-06-30
+test,13071,7524,2017-07-01,2018-01-31

@@ -1,0 +1,58 @@
+DATACO EVIDENCE RETRIEVAL VALIDATION
+Evidence cards: 6
+
+ORIGINAL
+PASS: Delivery | Which product categories have the most late lines?
+PASS: Service | What is the on-time service rate and required recovery for 95%?
+PASS: Shipping | Compare First Class and Standard Class shipping modes.
+PASS: Cost | What are the modeled cost savings from a 10% reduction?
+PASS: Predictive | What were the predictive model precision and recall on the test data?
+PASS: Forecast | Which demand forecasting method had the best MAPE on holdout?
+PASS: Unsupported | How much inventory should we hold?
+ORIGINAL: 7/7 passed
+
+EXTENDED
+PASS: D01 | Which product categories have the most late lines?
+PASS: D02 | Which product category has the highest late rate among categories with at least 100 lines?
+PASS: D03 | Why are product categories delayed?
+PASS: S01 | What is the historical on-time service rate?
+PASS: S02 | What recovery is required to reach 95%?
+PASS: S03 | What would happen if we recover 25% of late orders?
+PASS: M01 | Compare First Class and Standard Class shipping modes.
+PASS: C01 | What are the modeled cost savings from a 10% reduction?
+PASS: C02 | What reduction is needed to reach the 7 CU cost target?
+PASS: C03 | What were the actual transport expenses and cost per order?
+PASS: P01 | What were the predictive model precision and recall on the test data?
+PASS: P02 | What was the selected predictive model average precision and ROC AUC?
+PASS: F01 | Which demand forecasting method had the best MAPE on holdout?
+PASS: F02 | Which forecast method was selected using validation MAPE?
+PASS: F03 | Is February 2018 actual demand available in the dataset?
+PASS: U01 | How much inventory should we hold?
+PASS: U02 | Which supplier should we select?
+PASS: U03 | Calculate our carbon emissions.
+PASS: U04 | What is the population of Mars?
+PASS: U05 | What is the exact delivery date for order 12345?
+PASS: U06 | Give me the demand forecast for 2028.
+PASS: F04 | What is the February 2018 projection for SES?
+PASS: M02 | What was the on-time rate for Same Day shipping?
+PASS: X01 | Compare the on-time service rate and cost savings.
+EXTENDED: 24/24 passed
+
+ADDITIONAL
+PASS: M03 | What was the Second Class on-time rate?
+PASS: F05 | Give me the February 2018 forecast for all methods.
+PASS: U07 | Track shipment #12345.
+PASS: U08 | Give me the current demand forecast.
+PASS: U09 | What is the forecast for March 2018?
+PASS: U10 | What is the SKU demand forecast?
+PASS: X02 | Compare late product categories and cost savings.
+PASS: X03 | Compare forecast accuracy and modeled cost savings.
+PASS: U11 | What is the weather forecast next month?
+PASS: D04 | What is the line-level on-time delivery rate for order lines?
+ADDITIONAL: 10/10 passed
+
+EVIDENCE CARDS: PASS (6 cards)
+SOURCE REFERENCES: 13/13 exist
+SAVED EVIDENCE JSON: PASS
+
+FINAL RESULT: PASS

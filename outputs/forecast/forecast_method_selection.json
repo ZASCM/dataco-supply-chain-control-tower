@@ -1,0 +1,16 @@
+{
+  "target": "Monthly booked order count (all unique orders, including canceled)",
+  "selection_policy": "lowest validation MAPE (Jan\u2013Jun 2017); not retuned on holdout",
+  "selected_method": "SES (alpha 0.30)",
+  "holdout": "Jul 2017\u2013Jan 2018",
+  "next_month": "2018-02-01",
+  "future_actual_available": false,
+  "bias_definition": "sum(forecast - actual) / sum(actual)",
+  "limitations": [
+    "37 observed months; seven holdout months only",
+    "Order volume is a proxy for booked demand, not SKU/fulfilled demand",
+    "Units per order changes sharply in Oct 2017; investigate provenance",
+    "One-step rolling forecasts use previous actuals, not future data",
+    "February 2018 projection is historical, not a 2026 forecast"
+  ]
+}

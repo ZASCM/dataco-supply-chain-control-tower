@@ -1,0 +1,57 @@
+[
+  {
+    "id": "delivery",
+    "tags": "delivery product categories category late lateness cleats lacrosse pareto volume rate delay most delayed why",
+    "answer": "Historically 98,977 of 172,765 eligible order lines were late (57.29%). Cleats [17] led late volume (13,496 lines). The top 8 categories accounted for 80.81% of late lines. Among categories with at least 100 eligible lines, Lacrosse [5] had the highest late rate (62.61%). The line-level on-time delivery rate was 42.71%; it is distinct from the order-level on-time shipping rate. These are associations and prioritization signals, not established causes.",
+    "sources": [
+      "kpi_summary.csv",
+      "category_pareto.csv",
+      "category_rate_min100.csv"
+    ]
+  },
+  {
+    "id": "service",
+    "tags": "otif service punctuality target optimize on time order recovery 95 25 shipping recover improvement",
+    "answer": "The historical order-level on-time shipping rate was 42.69%, against an illustrative 95% target. Recovering 25% of late orders projects 57.02% on-time performance. Reaching 95% requires at least 32,904 recovered late orders (91.28%). This is a fixed-volume scenario, not a forecast or verified full OTIF.",
+    "sources": [
+      "kpi_summary.csv",
+      "service_scenarios.csv"
+    ]
+  },
+  {
+    "id": "shipping",
+    "tags": "first class second class standard same day shipping mode service carrier reliability tradeoff",
+    "answer": "First Class: on-time rate 0.00%, modeled cost per order 12.00 CU. Same Day: on-time rate 51.63%, modeled cost per order 18.00 CU. Second Class: on-time rate 20.01%, modeled cost per order 8.00 CU. Standard Class: on-time rate 60.15%, modeled cost per order 5.00 CU. Investigate the feasibility of promised shipping lead times; these comparisons do not prove causation or the financial impact of changing modes.",
+    "sources": [
+      "shipping_mode_performance.csv"
+    ]
+  },
+  {
+    "id": "cost",
+    "tags": "cost deliver serve shipping savings saving financial money logistics reduction target 7 10 margin profitability profit",
+    "answer": "Modeled shipping cost was 462,758.00 CU, or 7.36 CU per eligible order. A 10% reduction yields modeled savings of 46,275.80 CU and projected cost of 6.62 CU per order. The minimum modeled reduction for the 7 CU target is 4.86%. Reported profit margin was 12.03%. No actual transport, warehousing or handling expense data are available. Savings are illustrative, not realized.",
+    "sources": [
+      "kpi_summary.csv",
+      "cost_scenarios.csv"
+    ]
+  },
+  {
+    "id": "predictive",
+    "tags": "predict model machine learning risk accuracy precision recall average precision confusion test validation logistic random forest score",
+    "answer": "The model selected on validation was sklearn_logistic. On 13,071 held-out historical orders, accuracy was 69.63%, precision 88.97%, recall 53.92%, average precision 0.8384, and ROC AUC 0.7482. The experiment is retrospective and only uses shipment-eligible orders. It is not a deployed forecasting or fulfillment system.",
+    "sources": [
+      "predictive/model_summary.json",
+      "predictive/model_metrics.csv"
+    ]
+  },
+  {
+    "id": "forecast",
+    "tags": "forecast forecasting demand mape bias moving average smoothing naive ses sma booked volume planning forecast accuracy",
+    "answer": "The target is monthly booked order count, not fulfilled units or SKU demand. SES (alpha 0.30) was selected using validation MAPE (3.14%). On the seven-month holdout, its MAPE was 7.21%, and forecast bias was -7.24% (negative means underforecasting). Naive was the strongest holdout benchmark (MAPE 4.60%). February 2018 projected booked orders (rounded): Naive 2,123; SMA (3 months) 2,101; SES (alpha 0.30) 2,019. Do not retune on holdout. February 2018 is a historical projection, not a current forecast; there is no actual value for that month in the dataset.",
+    "sources": [
+      "forecast/forecast_accuracy_reference.csv",
+      "forecast/forecast_method_selection.json",
+      "forecast/forecast_monthly.csv"
+    ]
+  }
+]

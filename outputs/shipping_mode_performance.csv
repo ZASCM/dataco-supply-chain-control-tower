@@ -1,0 +1,5 @@
+shipping_mode,eligible_orders,late_orders,estimated_shipping_cost,on_time_rate,cost_per_order
+First Class,9602,9602.0,115224.0,0.0,12.0
+Same Day,3407,1648.0,61326.0,0.5162899911945993,18.0
+Second Class,12256,9803.0,98048.0,0.20014686684073102,8.0
+Standard Class,37632,14995.0,188160.0,0.6015359268707483,5.0
